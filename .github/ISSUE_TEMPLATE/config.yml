@@ -1,0 +1,3 @@
+# GitHub still offers blank issues to maintainers with write access or above.
+blank_issues_enabled: false
+# Add contact_links when organization Discussions has a verified, accessible destination.

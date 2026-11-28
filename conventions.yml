@@ -1,0 +1,117 @@
+version: 1
+
+label_policy:
+  scope: organization
+  inventory: exact
+  repository_specific_labels: forbidden
+  prefix_rule: repository_prefixes_forbidden
+  repository_defaults: seed_from_labels
+
+publication:
+  repository: arcleam/.github
+  visibility: public
+  issue_templates: .github/ISSUE_TEMPLATE
+
+issue_attributes:
+  kind: issue_type
+  workflow_stage: planning_status
+  rejection:
+    source: close_reason
+    values: [not_planned, duplicate]
+  blocking: blocked_by
+  planning_fields:
+    priority: { name: Priority, type: single_select }
+    points: { name: Points, type: number }
+    start_date: { name: Start date, type: date }
+    target_date: { name: Target date, type: date }
+  release_or_scope: repository_milestone
+  product_grouping: { source: repository_custom_property, name: Products }
+
+types:
+  Bug:
+    template: bug.yml
+    required_fields: [what-happened, expected, steps, environment]
+  Feature:
+    template: feature.yml
+    required_fields: [problem, outcome, acceptance-criteria]
+  Task:
+    template: task.yml
+    required_fields: [goal, done-when]
+
+labels:
+  security:
+    category: concern
+    color: "1d4ed8"
+    description: Security and privacy
+  accessibility:
+    category: concern
+    color: "2563eb"
+    description: Accessibility barriers and improvements
+  performance:
+    category: concern
+    color: "075985"
+    description: Speed, responsiveness, and resource usage
+  docs:
+    category: concern
+    color: "0369a1"
+    description: Documentation and examples
+  design:
+    category: concern
+    color: "1e40af"
+    description: Product and interaction design
+  ci:
+    category: concern
+    color: "0284c7"
+    description: Continuous integration and repository automation
+  dependencies:
+    category: concern
+    color: "3b82f6"
+    description: Dependency updates and maintenance
+  i18n:
+    category: concern
+    color: "0c4a6e"
+    description: Internationalization and localization
+  needs-owner:
+    category: flag
+    color: "f59e0b"
+    description: Waiting for an owner decision
+  agent-ready:
+    category: flag
+    color: "fbbf24"
+    description: Fully specified and ready for an agent to take
+  breaking:
+    category: flag
+    color: "b91c1c"
+    description: Introduces a breaking change
+
+retired_labels:
+  bug: { action: set_issue_type, target: Bug }
+  enhancement: { action: set_issue_type, target: Feature }
+  documentation: { action: replace_label, target: docs }
+  owner-decision: { action: replace_label, target: needs-owner }
+  decision: { action: replace_label, target: needs-owner }
+  wontfix: { action: close_issue, reason: not_planned }
+  invalid: { action: close_issue, reason: not_planned }
+  stale: { action: close_issue, reason: not_planned }
+  duplicate:
+    { action: close_issue, reason: duplicate, requires: canonical_issue }
+  blocked: { action: set_blocked_by, requires: confirmed_dependency }
+  triage:
+    action: set_planning_status
+    target: Backlog
+    applies_to: open_issues_without_a_status
+  approved:
+    action: set_planning_status
+    target: Todo
+    applies_to: open_issues_with_no_status_or_backlog
+  question: { action: remove_label, future_intake: discussions_or_task }
+  help wanted: { action: remove_label }
+  good first issue: { action: remove_label }
+  mvp: { action: set_milestone, target: MVP }
+  freemium: { action: remove_label }
+  content: { action: remove_label }
+  devtools: { action: remove_label }
+  measurement: { action: remove_label }
+  validation: { action: remove_label }
+  overflow: { action: remove_label }
+  javascript: { action: replace_label, target: dependencies }
