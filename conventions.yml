@@ -1,4 +1,5 @@
 version: 1
+adopted_at: 2026-11-28
 
 label_policy:
   scope: organization
@@ -25,7 +26,12 @@ issue_attributes:
     start_date: { name: Start date, type: date }
     target_date: { name: Target date, type: date }
   release_or_scope: repository_milestone
-  product_grouping: { source: repository_custom_property, name: Products }
+  product_grouping:
+    source: repository_custom_property
+    name: product
+    value_type: single_select
+    allowed_values:
+      [Bandshift, Keel, Platform, Engines, Design system, Research]
 
 types:
   Bug:
