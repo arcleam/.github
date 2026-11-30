@@ -19,7 +19,9 @@ issue_attributes:
   rejection:
     source: close_reason
     values: [not_planned, duplicate]
+  containment: sub_issues
   blocking: blocked_by
+  related_work: cross_reference
   planning_fields:
     priority: { name: Priority, type: single_select }
     points: { name: Points, type: number }
@@ -33,6 +35,25 @@ issue_attributes:
     allowed_values:
       [Bandshift, Keel, Platform, Engines, Design system, Research]
 
+contract_traceability:
+  standard_repository: arcleam/foundation
+  standard_path: standards/contracts/README.md
+  template_version: "1.0.0"
+  policy_version: "1.0.0"
+  required_before_intake: false
+  self_certifies_readiness: false
+  copy_full_design: forbidden
+  distributes_agent_instructions: false
+  label_additions: forbidden
+  implementation_ready_links:
+    - contract_id
+    - canonical_source
+    - reviewed_revision
+    - acceptance_ids
+    - scope
+    - prerequisites
+    - verification
+
 types:
   Bug:
     template: bug.yml
@@ -40,9 +61,11 @@ types:
   Feature:
     template: feature.yml
     required_fields: [problem, outcome, acceptance-criteria]
+    optional_fields: [technical-contract, scope-and-relationships]
   Task:
     template: task.yml
     required_fields: [goal, done-when]
+    optional_fields: [technical-contract, scope-and-relationships]
 
 labels:
   security:

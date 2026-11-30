@@ -23,3 +23,30 @@ body:
       description: List the conditions that can be checked to accept the feature.
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        ### Optional technical-contract traceability
+        Leave the fields below blank for discovery, problem intake, research, or design work created before a contract is ready. For implementation-ready work, link canonical artifacts rather than copying entire designs. Form fields never self-certify contract readiness, independent review, or owner approval.
+  - type: textarea
+    id: technical-contract
+    attributes:
+      label: Technical contract
+      description: Optional. For implementation-ready work, link the canonical contract or specification (contract ID, repository/path, reviewed revision or commit SHA, acceptance IDs) and verification commands or receipts without copying the full design. This field cannot self-certify readiness or owner approval.
+      placeholder: |
+        Contract: TC-<SCOPE>-<NNNN> (<owner>/<repo>@<commit-or-rev> — <path>)
+        Acceptance IDs: AC-01, AC-02
+        Verification: <command(s) or empirical receipt reference>
+    validations:
+      required: false
+  - type: textarea
+    id: scope-and-relationships
+    attributes:
+      label: Scope and relationships
+      description: Optional. State concise scope boundaries, non-goals, and related context. Use native parent/sub-issues for containment, native blocked-by dependencies for execution prerequisites/blockers, and cross-references for related work (no blocked, approved, or epic labels).
+      placeholder: |
+        Scope: <in-scope / out-of-scope boundaries; preserve local plans/gates>
+        Prerequisites: <record issue blockers with native blocked-by; note non-issue prerequisites>
+        Related: <owner>/<repo>#<number>
+    validations:
+      required: false
